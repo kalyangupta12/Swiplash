@@ -1,0 +1,77 @@
+// Apple-inspired color tokens
+export const Colors = {
+  light: {
+    background: '#F2F2F7',
+    surface: '#FFFFFF',
+    surfaceElevated: '#FFFFFF',
+    separator: '#C6C6C8',
+    label: '#000000',
+    secondaryLabel: 'rgba(60,60,67,0.6)',
+    tertiaryLabel: 'rgba(60,60,67,0.3)',
+    placeholderText: 'rgba(60,60,67,0.18)',
+    accent: '#007AFF',
+    green: '#34C759',
+    red: '#FF3B30',
+    orange: '#FF9500',
+    yellow: '#FFCC00',
+    purple: '#AF52DE',
+    indigo: '#5856D6',
+    teal: '#5AC8FA',
+    pink: '#FF2D55',
+    tabBar: '#F9F9F9',
+    tabBarBorder: 'rgba(0,0,0,0.08)',
+  },
+  dark: {
+    background: '#000000',
+    surface: '#1C1C1E',
+    surfaceElevated: '#2C2C2E',
+    separator: '#38383A',
+    label: '#FFFFFF',
+    secondaryLabel: 'rgba(235,235,245,0.6)',
+    tertiaryLabel: 'rgba(235,235,245,0.3)',
+    placeholderText: 'rgba(235,235,245,0.18)',
+    accent: '#0A84FF',
+    green: '#30D158',
+    red: '#FF453A',
+    orange: '#FF9F0A',
+    yellow: '#FFD60A',
+    purple: '#BF5AF2',
+    indigo: '#5E5CE6',
+    teal: '#64D2FF',
+    pink: '#FF375F',
+    tabBar: '#1C1C1E',
+    tabBarBorder: 'rgba(255,255,255,0.08)',
+  },
+};
+
+export const Spacing = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
+};
+
+export const Radius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 28,
+  full: 999,
+};
+
+export const Typography = {
+  largeTitle: { fontSize: 34, fontWeight: '700' as const, letterSpacing: 0.4 },
+  title1: { fontSize: 28, fontWeight: '700' as const },
+  title2: { fontSize: 22, fontWeight: '700' as const },
+  title3: { fontSize: 20, fontWeight: '600' as const },
+  headline: { fontSize: 17, fontWeight: '600' as const },
+  body: { fontSize: 17, fontWeight: '400' as const },
+  callout: { fontSize: 16, fontWeight: '400' as const },
+  subheadline: { fontSize: 15, fontWeight: '400' as const },
+  footnote: { fontSize: 13, fontWeight: '400' as const },
+  caption1: { fontSize: 12, fontWeight: '400' as const },
+  caption2: { fontSize: 11, fontWeight: '400' as const },
+};

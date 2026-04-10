@@ -1,0 +1,88 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String     @id @default(cuid())
+  clerkId     String     @unique
+  email       String     @unique
+  name        String?
+  role        Role       @default(USER)
+  pushToken   String?
+  preferences Json?      // { categories: string[], sources: string[] }
+  bookmarks   Bookmark[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Article {
+  id            String            @id @default(cuid())
+  title         String
+  summary       String
+  originalUrl   String            @unique
+  imageUrl      String?
+  source        String
+  category      Category
+  subCategory   String?
+  publishedAt   DateTime
+  isApproved    Boolean           @default(false)
+  isFeatured    Boolean           @default(false)
+  viewCount     Int               @default(0)
+  bookmarks     Bookmark[]
+  notifications NotificationLog[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+enum Category {
+  TECHNOLOGY
+  BUSINESS
+  WORLD
+  SPORTS
+  SCIENCE
+  CRYPTO
+  WEB3
+  DEFI
+  NFT
+  ENTERTAINMENT
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  articleId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, articleId])
+}
+
+model NotificationLog {
+  id        String   @id @default(cuid())
+  article   Article  @relation(fields: [articleId], references: [id])
+  articleId String
+  sentAt    DateTime @default(now())
+  count     Int
+}
+
+model FetchLog {
+  id      String   @id @default(cuid())
+  source  String
+  fetched Int
+  saved   Int
+  errors  Int      @default(0)
+  ranAt   DateTime @default(now())
+}
